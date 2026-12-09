@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monkeyoutfits | Fashion Store</title>
+<meta name="description" content="Shop men's and women's clothing at Monkeyoutfits. Explore new styles, deals and everyday fashion.">
+<style>
+:root{--ink:#171717;--muted:#777;--pink:#ff3f6c;--line:#eee;--bg:#fafafa}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+.top{background:#171717;color:#fff;text-align:center;padding:8px;font-size:12px;letter-spacing:.5px}
+header{height:70px;display:flex;align-items:center;gap:22px;padding:0 5%;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:5}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px;color:#171717;white-space:nowrap}.logo span{color:var(--pink)}
+nav{display:flex;gap:18px;align-items:center}nav button{background:none;font-size:13px;font-weight:bold;padding:10px 0}
+.search{flex:1;max-width:420px;background:#f5f5f6;padding:10px 14px;border-radius:5px;display:flex;gap:8px}
+.search input{border:0;background:transparent;outline:0;width:100%}
+.actions{display:flex;gap:14px}.actions button{background:none;font-size:12px;color:#333}
+.hero{margin:22px auto;max-width:1400px;padding:42px 7%;background:linear-gradient(110deg,#fbe4e9,#f4eafa);display:flex;align-items:center;justify-content:space-between;min-height:240px}
+.hero h1{font-size:clamp(30px,5vw,54px);margin:5px 0}.hero p{color:#555}.pill{background:var(--pink);color:white;padding:12px 22px;border-radius:3px;font-weight:bold}
+.hero-art{font-size:90px}
+.wrap{max-width:1400px;margin:auto;padding:0 5%}.section{margin:35px 0}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.section h2{font-size:22px;margin:0}.sub{color:var(--muted);font-size:13px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.chip{padding:10px 17px;border:1px solid #ddd;border-radius:22px;background:white}.chip.active{background:#171717;color:#fff;border-color:#171717}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.product{border:1px solid #eee;border-radius:5px;overflow:hidden;position:relative;background:white}.photo{height:250px;background:#f3f3f3;display:flex;align-items:center;justify-content:center;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.placeholder{font-size:64px}.heart{position:absolute;right:10px;top:10px;background:#fff;border-radius:50%;width:34px;height:34px;font-size:19px}.pbody{padding:12px}.pbody h3{font-size:14px;margin:0 0 6px}.pbody p{font-size:12px;color:#777;margin:0 0 9px}.price{font-weight:bold}.old{color:#888;text-decoration:line-through;font-size:12px;margin-left:6px}.off{color:#ff6b35;font-size:12px;margin-left:5px}.add{width:100%;background:#fff;border:1px solid #ddd;padding:10px;margin-top:10px;font-weight:bold}.add:hover{border-color:var(--pink);color:var(--pink)}
+.banner-row{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.deal{padding:28px;border-radius:5px;background:#fff1e7}.deal:nth-child(2){background:#f0eaff}.deal:nth-child(3){background:#e8f5f1}.deal strong{font-size:28px;display:block}.deal button{margin-top:12px;background:#171717;color:white;padding:9px 14px}
+footer{background:#f7f7f7;padding:35px 5%;margin-top:50px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px;font-size:13px;color:#555}footer h3{color:#171717}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:20;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.panel{background:#fff;width:min(650px,100%);max-height:90vh;overflow:auto;padding:22px;border-radius:8px}.panel-head{display:flex;justify-content:space-between;align-items:center}.close{background:none;font-size:24px}
+.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:13px;font-weight:bold}.field input,.field textarea,.field select{width:100%;padding:11px;border:1px solid #ddd;border-radius:4px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.primary{background:var(--pink);color:white;padding:12px 18px;border-radius:4px;font-weight:bold}.secondary{background:#eee;padding:11px 16px;border-radius:4px}.cartline{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #eee;padding:12px 0;font-size:14px}.cartline button{background:none;color:#d22}.notice{background:#fff5e8;padding:12px;border-radius:5px;font-size:12px;color:#744}
+.admin-products{display:grid;gap:10px}.admin-item{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #eee;padding:10px 0;font-size:13px}
+@media(max-width:800px){header{padding:0 3%;gap:10px;height:auto;min-height:62px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}nav{order:3;width:100%;justify-content:space-between;gap:8px}nav button{font-size:11px}.search{order:2;max-width:none;min-width:120px}.actions{margin-left:auto}.actions button{font-size:11px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{height:210px}.hero{margin:12px;padding:28px 6%;min-height:190px}.hero-art{font-size:60px}.banner-row{grid-template-columns:1fr}.wrap{padding:0 3%}footer{grid-template-columns:1fr 1fr}.logo{font-size:21px}}
+@media(max-width:390px){.photo{height:170px}.actions{gap:7px}.hero-art{font-size:44px}}
+/* Premium Monkeyoutfits styling */
+:root{--pink:#ff3f6c;--ink:#282c3f;--muted:#696b79}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+.top{letter-spacing:.7px;font-size:11px}header{box-shadow:0 2px 12px #00000008;transition:box-shadow .25s}.logo{letter-spacing:-1.2px;font-size:25px}
+nav{height:100%;gap:22px}nav button{height:100%;position:relative;transition:color .2s}nav button:after{content:"";position:absolute;bottom:0;left:0;width:0;height:3px;background:var(--pink);transition:width .25s}nav button:hover{color:var(--pink)}nav button:hover:after{width:100%}
+.search{border-radius:4px;transition:box-shadow .2s,background .2s}.search:focus-within{background:#fff;box-shadow:0 0 0 1px #ff3f6c55}
+.hero{border-radius:3px;min-height:310px;background:linear-gradient(110deg,#fbe4e9 0%,#f4eafa 58%,#eaf0fb 100%);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff80;border-radius:50%;right:7%;top:-40%;box-shadow:0 0 0 35px #ffffff20,0 0 0 70px #ffffff12;pointer-events:none}
+.hero h1{letter-spacing:-2px;line-height:1.02}.hero-art{animation:monkeyFloat 4s ease-in-out infinite;filter:drop-shadow(0 18px 16px #4b304522)}@keyframes monkeyFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-13px) rotate(4deg)}}
+.pill,.primary{transition:transform .2s,box-shadow .2s}.pill:hover,.primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px #ff3f6c35}.section h2{letter-spacing:1px;text-transform:uppercase}
+.deal{border-radius:5px;transition:transform .22s,box-shadow .22s}.deal:hover{transform:translateY(-4px);box-shadow:0 12px 28px #0000000d}
+.product{border:1px solid #f0f0f0;border-radius:4px;overflow:hidden;transition:transform .25s,box-shadow .25s;animation:cardIn .45s both}.product:hover{transform:translateY(-5px);box-shadow:0 12px 28px #00000012}@keyframes cardIn{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+.photo{position:relative}.photo img{transition:transform .45s}.product:hover .photo img{transform:scale(1.045)}.heart{box-shadow:0 2px 8px #00000012;transition:transform .2s,color .2s}.heart:hover{transform:scale(1.12);color:var(--pink)}
+.add{border-radius:3px;transition:all .2s}.add:hover{background:#fff2f5;border-color:var(--pink)}.chip{transition:all .2s}.chip:hover{transform:translateY(-1px)}footer{line-height:1.8}footer h3{letter-spacing:.8px}
+.modal{backdrop-filter:blur(3px)}.panel{border-radius:7px;box-shadow:0 18px 60px #0002;animation:panelIn .22s ease-out}@keyframes panelIn{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:none}}
+@media(max-width:800px){header{box-shadow:0 2px 12px #00000008}nav{height:32px}nav button:after{bottom:-2px}}
+
+</style>
+</head>
+<body>
+<div class="top">✨ MONKEYOUTFITS — FASHION THAT FITS YOUR STYLE | Special deals every day</div>
+<header>
+  <div class="logo">MONKEY<span>OUTFITS</span></div>
+  <nav><button onclick="filterGender('All')">HOME</button><button onclick="filterGender('Men')">MEN</button><button onclick="filterGender('Women')">WOMEN</button><button onclick="scrollToId('deals')">OFFERS</button></nav>
+  <div class="search">⌕ <input id="search" placeholder="Search for clothes, brands..." oninput="renderProducts()"></div>
+  <div class="actions"><button onclick="openWishlist()">♡<br>Wishlist <b id="wishCount">0</b></button><button onclick="openCart()">▣<br>Bag <b id="cartCount">0</b></button><button onclick="openAdmin()">⚙<br>Admin</button></div>
+</header>
+<section class="hero">
+ <div><div class="sub">YOUR STYLE. YOUR RULES.</div><h1>Wear Your<br>Confidence.</h1><p>Fresh looks for every day — Men & Women.</p><button class="pill" onclick="scrollToId('shop')">SHOP NOW →</button></div>
+ <div class="hero-art">🛍️👕</div>
+</section>
+<main class="wrap">
+ <section class="section" id="deals"><div class="section-head"><h2>Shop by Budget</h2><span class="sub">Looks you'll love, prices you'll like</span></div>
+  <div class="banner-row">
+   <div class="deal"><span>STARTING AT</span><strong>₹99</strong><span>Budget Picks</span><br><button onclick="setBudget(99)">EXPLORE</button></div>
+   <div class="deal"><span>FASHION UNDER</span><strong>₹299</strong><span>Everyday Style</span><br><button onclick="setBudget(299)">EXPLORE</button></div>
+   <div class="deal"><span>PREMIUM PICKS</span><strong>₹999</strong><span>Special Collection</span><br><button onclick="setBudget(999)">EXPLORE</button></div>
+  </div>
+ </section>
+ <section class="section" id="shop">
+  <div class="section-head"><h2>Explore Clothing</h2><span class="sub" id="resultCount"></span></div>
+  <div class="chips"><button class="chip active" onclick="filterGender('All',this)">All</button><button class="chip" onclick="filterGender('Men',this)">Men</button><button class="chip" onclick="filterGender('Women',this)">Women</button><button class="chip" onclick="filterGender('Offers',this)">On Sale</button><button class="chip" onclick="filterGender('99',this)">Under ₹99</button><button class="chip" onclick="filterGender('299',this)">Under ₹299</button><button class="chip" onclick="filterGender('999',this)">Under ₹999</button></div>
+  <div class="grid" id="products"></div>
+ </section>
+ <section class="section"><div class="section-head"><h2>Why Shop With Us?</h2></div><div class="banner-row"><div class="deal">🚚 <b>Delivery Details</b><p>Enter your address during checkout.</p></div><div class="deal">🔒 <b>Easy Shopping</b><p>Save favourites and manage your bag.</p></div><div class="deal">☎️ <b>Need Help?</b><p>Contact our store using the details below.</p></div></div></section>
+</main>
+<footer><div><h3>MONKEYOUTFITS</h3><p>Your everyday fashion destination for men and women.</p><p><b>Shop address:</b> Add your shop address in Admin Settings.</p></div><div><h3>Customer Care</h3><p>Contact: <span id="footerPhone">Add phone in Admin</span></p><p>Email: <span id="footerEmail">Add email in Admin</span></p></div><div><h3>Quick Links</h3><p>Men's Clothing</p><p>Women's Clothing</p><p>Offers & Deals</p><p>Order Support</p></div></footer>
+
+<div class="modal" id="cartModal"><div class="panel"><div class="panel-head"><h2>Your Shopping Bag</h2><button class="close" onclick="closeModal('cartModal')">×</button></div><div id="cartItems"></div><h3 id="cartTotal"></h3><button class="primary" onclick="checkout()">PLACE ORDER</button></div></div>
+<div class="modal" id="wishModal"><div class="panel"><div class="panel-head"><h2>Your Wishlist</h2><button class="close" onclick="closeModal('wishModal')">×</button></div><div id="wishItems"></div></div></div>
+<div class="modal" id="checkoutModal"><div class="panel"><div class="panel-head"><h2>Delivery & Order Details</h2><button class="close" onclick="closeModal('checkoutModal')">×</button></div><div class="notice">Demo checkout: this form saves the order on this device only. Connect a secure backend to receive real orders.</div><form id="orderForm">
+<div class="row2"><div class="field"><label>Full Name *</label><input name="name" required placeholder="Your name"></div><div class="field"><label>Mobile Number *</label><input name="phone" required inputmode="numeric" pattern="[0-9]{10}" placeholder="10-digit number"></div></div>
+<div class="field"><label>House / Street / Area *</label><input name="address" required placeholder="Complete delivery address"></div>
+<div class="row2"><div class="field"><label>City *</label><input name="city" required></div><div class="field"><label>State *</label><input name="state" required></div></div>
+<div class="row2"><div class="field"><label>PIN Code *</label><input name="pin" required inputmode="numeric" pattern="[0-9]{6}"></div><div class="field"><label>Landmark</label><input name="landmark"></div></div>
+<div class="field"><label>Payment Preference</label><select name="payment"><option>Cash on Delivery (confirm availability)</option><option>Pay at Store</option></select></div>
+<div class="field"><label>Order Note (optional)</label><textarea name="note" rows="2" placeholder="Size, colour or delivery instructions"></textarea></div>
+<button class="primary" type="submit">SUBMIT DEMO ORDER</button></form><div id="orderResult"></div></div></div>
+<div class="modal" id="adminModal"><div class="panel"><div class="panel-head"><h2>Admin Panel — Monkeyoutfits</h2><button class="close" onclick="closeModal('adminModal')">×</button></div>
+<div class="notice">Demo admin panel: products and settings are stored in this browser's local storage. Add a backend and admin login before publishing.</div>
+<h3>Add / Edit Product</h3><form id="productForm">
+<div class="row2"><div class="field"><label>Product Title *</label><input name="title" required placeholder="e.g. Classic Cotton T-shirt"></div><div class="field"><label>Category *</label><select name="gender"><option>Men</option><option>Women</option></select></div></div>
+<div class="field"><label>Caption / Description</label><textarea name="caption" rows="2" placeholder="Product details, fabric, fit..."></textarea></div>
+<div class="row2"><div class="field"><label>Selling Price (₹) *</label><input name="price" type="number" min="1" required></div><div class="field"><label>Discount (%)</label><input name="discount" type="number" min="0" max="95" value="0"></div></div>
+<div class="row2"><div class="field"><label>Offer Label</label><input name="offer" placeholder="e.g. Limited Deal"></div><div class="field"><label>Product Photo *</label><input name="photo" type="file" accept="image/*"></div></div>
+<button class="primary" type="submit">SAVE PRODUCT</button>
+</form><hr><h3>Store Contact & Location</h3><form id="settingsForm">
+<div class="field"><label>Shop Contact Number</label><input name="phone" placeholder="Your shop phone"></div>
+<div class="field"><label>Shop Email</label><input name="email" type="email" placeholder="you@example.com"></div>
+<div class="field"><label>Shop Address / Location</label><textarea name="address" rows="2" placeholder="Full shop address"></textarea></div>
+<div class="field"><label>Google Maps Link (optional)</label><input name="map" type="url" placeholder="https://maps.google.com/..."></div>
+<button class="primary">SAVE STORE DETAILS</button>
+</form><hr><h3>Manage Products</h3><div class="admin-products" id="adminProducts"></div></div></div>
+<script>
+const starter=[
+{id:1,title:"Everyday Cotton T-shirt",gender:"Men",caption:"Soft everyday cotton comfort.",price:249,discount:20,offer:"Bestseller",emoji:"👕"},
+{id:2,title:"Women's Casual Top",gender:"Women",caption:"Easy style for everyday outings.",price:299,discount:15,offer:"Trending",emoji:"👚"},
+{id:3,title:"Classic Men's Shirt",gender:"Men",caption:"Smart casual shirt for every plan.",price:799,discount:25,offer:"Special Deal",emoji:"👔"},
+{id:4,title:"Women's Comfy Hoodie",gender:"Women",caption:"A cosy layer for relaxed days.",price:899,discount:10,offer:"New Arrival",emoji:"🧥"}
+];
+let products=JSON.parse(localStorage.getItem("mo_products")||"null")||starter;
+let cart=JSON.parse(localStorage.getItem("mo_cart")||"[]"),wishlist=JSON.parse(localStorage.getItem("mo_wish")||"[]");
+let genderFilter="All",budgetFilter=Infinity;
+const save=()=>{localStorage.setItem("mo_products",JSON.stringify(products));localStorage.setItem("mo_cart",JSON.stringify(cart));localStorage.setItem("mo_wish",JSON.stringify(wishlist))};
+const finalPrice=p=>Math.round(p.price*(1-(Number(p.discount)||0)/100));
+function renderProducts(){let q=document.getElementById("search").value.toLowerCase();let list=products.filter(p=>(genderFilter==="All"||genderFilter==="Offers"&&p.discount>0||p.gender===genderFilter)&&finalPrice(p)<=budgetFilter&&(!q||(p.title+" "+p.caption+" "+p.gender).toLowerCase().includes(q)));document.getElementById("resultCount").textContent=list.length+" products";document.getElementById("products").innerHTML=list.map(p=>`<article class="product"><button class="heart" onclick="toggleWish(${p.id})">${wishlist.includes(p.id)?"♥":"♡"}</button><div class="photo">${p.photo?`<img src="${p.photo}" alt="${esc(p.title)}">`:`<span class="placeholder">${p.emoji||"👕"}</span>`}</div><div class="pbody"><h3>${esc(p.title)}</h3><p>${esc(p.caption||"")}</p><div><span class="price">₹${finalPrice(p)}</span>${p.discount?`<span class="old">₹${p.price}</span><span class="off">${p.discount}% OFF</span>`:""}</div>${p.offer?`<p style="color:#ff3f6c;margin-top:7px">${esc(p.offer)}</p>`:""}<button class="add" onclick="addCart(${p.id})">ADD TO BAG</button></div></article>`).join("")||"<p>No products found. Try another category.</p>";updateCounts()}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function updateCounts(){document.getElementById("cartCount").textContent=cart.reduce((a,x)=>a+x.qty,0);document.getElementById("wishCount").textContent=wishlist.length}
+function filterGender(g,el){genderFilter=g;budgetFilter=Infinity;if(el){document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));el.classList.add("active")}renderProducts();scrollToId("shop")}
+function setBudget(n){genderFilter="All";budgetFilter=n;renderProducts();scrollToId("shop")}
+function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:"smooth"})}
+function addCart(id){let x=cart.find(x=>x.id===id);x?x.qty++:cart.push({id,qty:1});save();updateCounts();alert("Added to your bag!")}
+function toggleWish(id){wishlist.includes(id)?wishlist=wishlist.filter(x=>x!==id):wishlist.push(id);save();renderProducts()}
+function openCart(){document.getElementById("cartItems").innerHTML=cart.map(x=>{let p=products.find(p=>p.id===x.id);return p?`<div class="cartline"><span>${esc(p.title)} × ${x.qty}</span><b>₹${finalPrice(p)*x.qty}</b><button onclick="removeCart(${p.id})">Remove</button></div>`:""}).join("")||"Your bag is empty.";document.getElementById("cartTotal").textContent="Total: ₹"+cart.reduce((s,x)=>{let p=products.find(p=>p.id===x.id);return s+(p?finalPrice(p)*x.qty:0)},0);show("cartModal")}
+function removeCart(id){cart=cart.filter(x=>x.id!==id);save();openCart();updateCounts()}
+function openWishlist(){document.getElementById("wishItems").innerHTML=wishlist.map(id=>{let p=products.find(p=>p.id===id);return p?`<div class="cartline"><span>${esc(p.title)} — ₹${finalPrice(p)}</span><button onclick="addCart(${id});">ADD TO BAG</button><button onclick="toggleWish(${id});openWishlist()">Remove</button></div>`:""}).join("")||"No saved favourites yet.";show("wishModal")}
+function show(id){document.getElementById(id).classList.add("show")}function closeModal(id){document.getElementById(id).classList.remove("show")}
+function checkout(){if(!cart.length){alert("Your bag is empty.");return}closeModal("cartModal");show("checkoutModal")}
+function openAdmin(){renderAdmin();show("adminModal")}
+function renderAdmin(){document.getElementById("adminProducts").innerHTML=products.map(p=>`<div class="admin-item"><span>${esc(p.title)} — ₹${finalPrice(p)}</span><button onclick="deleteProduct(${p.id})">Delete</button></div>`).join("")||"No products yet."}
+function deleteProduct(id){if(confirm("Delete this product?")){products=products.filter(p=>p.id!==id);save();renderAdmin();renderProducts()}}
+document.getElementById("productForm").addEventListener("submit",e=>{e.preventDefault();let f=e.target, file=f.photo.files[0];if(!file){alert("Please choose a product photo.");return}let reader=new FileReader();reader.onload=()=>{products.unshift({id:Date.now(),title:f.title.value,gender:f.gender.value,caption:f.caption.value,price:Number(f.price.value),discount:Number(f.discount.value)||0,offer:f.offer.value,photo:reader.result});save();f.reset();renderProducts();renderAdmin();alert("Product saved!")};reader.readAsDataURL(file)});
+document.getElementById("settingsForm").addEventListener("submit",e=>{e.preventDefault();let f=e.target;let s={phone:f.phone.value,email:f.email.value,address:f.address.value,map:f.map.value};localStorage.setItem("mo_settings",JSON.stringify(s));applySettings();alert("Store details saved.")});
+function applySettings(){let s=JSON.parse(localStorage.getItem("mo_settings")||"{}");document.getElementById("footerPhone").textContent=s.phone||"Add phone in Admin";document.getElementById("footerEmail").textContent=s.email||"Add email in Admin"}
+document.getElementById("orderForm").addEventListener("submit",e=>{e.preventDefault();if(!cart.length){alert("Your bag is empty.");return}let f=e.target,order={orderId:"MO"+Date.now(),customer:Object.fromEntries(new FormData(f)),items:cart.map(x=>({...x})),total:cart.reduce((s,x)=>{let p=products.find(p=>p.id===x.id);return s+(p?finalPrice(p)*x.qty:0)},0),date:new Date().toLocaleString()};let orders=JSON.parse(localStorage.getItem("mo_orders")||"[]");orders.push(order);localStorage.setItem("mo_orders",JSON.stringify(orders));cart=[];save();updateCounts();document.getElementById("orderResult").innerHTML=`<p><b>Demo order saved on this device. Order ID: ${order.orderId}</b></p><p>For real customer order notifications, connect a backend service.</p>`;f.reset()});
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("show")}));
+renderProducts();applySettings();
+</script>
+</body></html>
